@@ -70,18 +70,24 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const pager = document.querySelector(".case-pager");
+  const bottomBlocks = [
+    document.querySelector(".case-pager"),
+    document.querySelector(".case-bottom-contacts"),
+  ].filter(Boolean);
 
   const overlapsPager = () => {
-    if (!pager) return false;
     const buttonRect = button.getBoundingClientRect();
-    const pagerRect = pager.getBoundingClientRect();
-    return (
-      buttonRect.left < pagerRect.right &&
-      buttonRect.right > pagerRect.left &&
-      buttonRect.top < pagerRect.bottom &&
-      buttonRect.bottom > pagerRect.top
-    );
+    return bottomBlocks.some((block) => {
+      if (getComputedStyle(block).display === "none") return false;
+      const rect = block.getBoundingClientRect();
+      if (!rect.width || !rect.height) return false;
+      return (
+        buttonRect.left < rect.right &&
+        buttonRect.right > rect.left &&
+        buttonRect.top < rect.bottom &&
+        buttonRect.bottom > rect.top
+      );
+    });
   };
 
   const update = () => {
