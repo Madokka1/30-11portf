@@ -2312,12 +2312,18 @@ a.case-tile:hover {
   gap: 3px;
 }
 
-.experience__title {
+.experience__title,
+.about-pane__title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 19px;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 46px;
+  letter-spacing: -1.5px;
   color: #f3f3f3;
+}
+
+.about-pane__title {
+  flex-shrink: 0;
 }
 
 .experience__sub {
@@ -2443,9 +2449,9 @@ a.case-tile:hover {
 
 .about-hero {
   display: flex;
+  align-items: center;
   gap: 32px;
   flex-shrink: 0;
-  min-height: 192px;
   padding: 24px;
   border-radius: 16px;
   background: #1e1e1e;
@@ -2455,7 +2461,7 @@ a.case-tile:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 376px;
+  width: 440px;
   flex-shrink: 0;
 }
 
@@ -2528,10 +2534,30 @@ a.case-tile:hover {
 .about-grid {
   display: grid;
   grid-template-columns: 464fr 480fr;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
   flex-shrink: 0;
   min-height: 464px;
+}
+
+.about-grid > .about-left-col {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: auto;
+  align-self: stretch;
+}
+
+.about-card--stats {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 20px 24px;
+}
+
+.about-grid > .about-side-col {
+  grid-column: 2;
+  grid-row: 2;
+  height: auto;
 }
 
 .about-grid > .about-side-col {
@@ -2630,7 +2656,7 @@ a.case-tile:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  height: 464px;
+  height: 100%;
   min-width: 0;
 }
 
@@ -2715,6 +2741,16 @@ a.case-tile:hover {
     overflow: auto;
     gap: 64px;
   }
+  
+  .workspace[data-view="exp"],
+  .workspace[data-view="cases"] {
+    flex-direction: column;
+  }
+
+  .workspace[data-view="exp"] .workspace__right,
+  .workspace[data-view="cases"] .workspace__right {
+    order: -1;
+  }
 
   .workspace__left,
   .workspace__right {
@@ -2787,6 +2823,7 @@ a.case-tile:hover {
 
   .about-hero {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .about-hero__intro {
@@ -2795,6 +2832,19 @@ a.case-tile:hover {
 
   .about-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+    min-height: 0;
+  }
+
+  .about-grid > .about-left-col,
+  .about-card--stats,
+  .about-grid > .about-side-col {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .about-card--stats {
+    order: -1;
   }
 
   .about-side-col,
@@ -2814,7 +2864,9 @@ a.case-tile:hover {
 }
 
 @media (max-width: 560px) {
-  .cases-view__title {
+  .cases-view__title,
+  .experience__title,
+  .about-pane__title {
     font-size: 30px;
     line-height: 38px;
   }
@@ -2841,6 +2893,15 @@ a.case-tile:hover {
   .about-hero__title {
     font-size: 28px;
     line-height: 34px;
+  }
+
+  .about-stats__value {
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  .about-stats li:last-child .about-stats__value {
+    white-space: normal;
   }
 
 }
@@ -5003,6 +5064,7 @@ body.case-page .shell {
 @media (max-width: 900px) {
   .workspace[data-view="cases"] {
     gap: 64px;
+    flex-direction: column;
   }
 
   .workspace[data-view="cases"] .workspace__right:has(.cases-view[data-cases-layout="stack"]),

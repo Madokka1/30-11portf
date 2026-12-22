@@ -14,6 +14,8 @@
     });
 
     workspace.dataset.view = key;
+    workspace.scrollTop = 0;
+    window.scrollTo(0, 0);
 
     panes.forEach((pane) => {
       const active = pane.dataset.for === key;
