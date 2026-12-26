@@ -474,3 +474,14 @@
     });
   }
 })();
+
+(() => {
+  document.querySelectorAll("[data-lang-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!location.hash) return;
+      const url = new URL(link.href, location.href);
+      url.hash = location.hash;
+      link.href = url.href;
+    });
+  });
+})();

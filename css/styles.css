@@ -5638,3 +5638,152 @@ body.case-page .shell {
     display: none;
   }
 }
+
+/* Language switch */
+.lang-switch {
+  color: #f3f3f3;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+}
+
+.social.lang-switch {
+  padding: 0;
+}
+
+.case-topbar__back .lang-switch--case {
+  margin-left: 6px;
+}
+
+@media (max-width: 900px) {
+  .case-page .lang-switch--case {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .header .social.lang-switch,
+  .case-topbar__socials .social.lang-switch {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-switch {
+    font-size: 11px;
+  }
+}
+
+.lang-switch-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header .social.lang-switch,
+  .case-topbar .lang-switch {
+    display: none;
+  }
+
+  .contact-link.lang-switch-mobile,
+  .case-nav__contact.lang-switch-mobile {
+    display: flex;
+  }
+}
+
+@media (max-width: 360px) {
+  html[lang="en"] .header .nav__btn,
+  html[lang="en"] .case-topbar__nav .nav__btn {
+    padding-left: 3px;
+    padding-right: 3px;
+    font-size: 11px;
+  }
+
+  html[lang="en"] .header,
+  html[lang="en"] .case-page .case-topbar {
+    gap: 2px;
+  }
+}
+
+/* Yandex Metrica notice */
+.metrika-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(720px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 14px 16px;
+  border: 1px solid #303030;
+  border-radius: 16px;
+  background: #1e1e1e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  color: #f3f3f3;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.metrika-banner p {
+  margin: 0;
+}
+
+.metrika-banner__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.metrika-banner__btn {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #25a8e0;
+  color: #092332;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.metrika-banner__btn:hover {
+  background: #2fb4ec;
+}
+
+.metrika-banner__btn--decline {
+  border: 1px solid #303030;
+  background: #313131;
+  color: #f3f3f3;
+}
+
+.metrika-banner__btn--decline:hover {
+  background: #3a3a3a;
+}
+
+body.has-metrika-banner .case-to-top {
+  bottom: calc(var(--metrika-banner-offset, 96px) + 12px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 560px) {
+  .metrika-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .metrika-banner__actions {
+    width: 100%;
+  }
+
+  .metrika-banner__btn {
+    flex: 1 1 0;
+    height: 40px;
+  }
+}

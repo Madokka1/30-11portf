@@ -63,7 +63,7 @@
   const button = document.createElement("button");
   button.type = "button";
   button.className = "case-to-top";
-  button.setAttribute("aria-label", "Наверх");
+  button.setAttribute("aria-label", document.documentElement.lang === "en" ? "Back to top" : "Наверх");
   button.innerHTML = '<span class="case-to-top__arrow" aria-hidden="true">↑</span>';
   button.hidden = true;
   document.body.appendChild(button);
@@ -205,4 +205,15 @@
   };
   document.addEventListener("touchend", endTouch, { passive: true });
   document.addEventListener("touchcancel", endTouch, { passive: true });
+})();
+
+(() => {
+  document.querySelectorAll("[data-lang-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!location.hash) return;
+      const url = new URL(link.href, location.href);
+      url.hash = location.hash;
+      link.href = url.href;
+    });
+  });
 })();
